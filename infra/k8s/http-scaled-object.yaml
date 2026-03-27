@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: charming-margulis-9372d11238-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-75802b-coll-e96c818683ff431f9a7090d328184c87/ # e.g. /infallible-naveen-... charming-margulis-9372d11238/
+  scaleTargetRef:
+    name: charming-margulis-9372d11238-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: charming-margulis-9372d11238-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
